@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://gf4fdmfdqe37"]
+
+[ext_resource type="Script" uid="uid://6vpea5d7i6dd" path="res://kugel.gd" id="1_jyhsq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7281o"]
+albedo_color = Color(1, 0, 0.00392157, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jyhsq"]
+size = Vector3(0.05, 0.05, 0.5)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h0daq"]
+radius = 0.044
+height = 0.513689
+
+[node name="Kugel" type="Area3D"]
+script = ExtResource("1_jyhsq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_7281o")
+mesh = SubResource("BoxMesh_jyhsq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(-0.967082, -0.0128139, -0.254141, -0.254389, 0.0245415, 0.966791, -0.00615149, 0.999617, -0.0269933, 0.0036988, -0.0036987, 0.00073142)
+shape = SubResource("CapsuleShape3D_h0daq")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

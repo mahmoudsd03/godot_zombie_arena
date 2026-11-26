@@ -1,0 +1,98 @@
+[gd_scene load_steps=9 format=3 uid="uid://cspw7d2xdbk2a"]
+
+[ext_resource type="Script" uid="uid://b2mer1860inyr" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://dcktwr8fnlck3" path="res://waffe.tscn" id="2_onrkg"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sh265"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4flbx"]
+
+[sub_resource type="FontFile" id="FontFile_i3pqv"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/117/0/ascent = 0.0
+cache/0/117/0/descent = 0.0
+cache/0/117/0/underline_position = 0.0
+cache/0/117/0/underline_thickness = 0.0
+cache/0/117/0/scale = 1.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_onrkg"]
+font = SubResource("FontFile_i3pqv")
+font_size = 117
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="FontFile" id="FontFile_hqtel"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/120/0/ascent = 0.0
+cache/0/120/0/descent = 0.0
+cache/0/120/0/underline_position = 0.0
+cache/0/120/0/underline_thickness = 0.0
+cache/0/120/0/scale = 1.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_sweqy"]
+line_spacing = 16.0
+font = SubResource("FontFile_hqtel")
+font_size = 120
+font_color = Color(0.997626, 0.128415, 0.269708, 1)
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+script = ExtResource("1_4flbx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_sh265")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_4flbx")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.679, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+current = true
+
+[node name="Waffe" parent="Head/Camera3D" instance=ExtResource("2_onrkg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.730487, -0.492638, -1.05312)
+
+[node name="Label" type="Label" parent="Head/Camera3D"]
+offset_left = 1540.0
+offset_top = 912.0
+offset_right = 1914.0
+offset_bottom = 1073.0
+text = "40 / 40"
+label_settings = SubResource("LabelSettings_onrkg")
+
+[node name="Label2" type="Label" parent="Head/Camera3D"]
+offset_left = 20.0
+offset_top = 923.0
+offset_right = 267.0
+offset_bottom = 1088.0
+text = "3 / 3"
+label_settings = SubResource("LabelSettings_sweqy")
+
+[node name="CrosshairHorizontal" type="ColorRect" parent="Head/Camera3D"]
+offset_left = 950.0
+offset_top = 538.0
+offset_right = 970.0
+offset_bottom = 542.0
+mouse_filter = 2
+
+[node name="CrosshairVertical" type="ColorRect" parent="Head/Camera3D"]
+offset_left = 958.0
+offset_top = 530.0
+offset_right = 962.0
+offset_bottom = 550.0
+mouse_filter = 2
